@@ -64,12 +64,15 @@ Write for the person who tests the ticket. They know the product, not the code.
 These rules apply to the summary, the description, and the acceptance criteria.
 
 - **Use the tester's words.** Name pages, buttons, fields, statuses, and messages the way the
-  product shows them. Leave out function, tool, table, column, flag, and class names. Use a
-  technical name only when the tester works with it directly, such as a command they run.
+  product shows them. Leave out file, function, tool, table, column, flag, and class names. Use a
+  technical name only when the tester works with it directly, such as a command they run. A term
+  that needs a link or an explanation is the wrong term.
 - **Tone is simple, precise, and objective.** Short declarative sentences. No filler, hedging,
   adjectives, or emoji. Boring and clear.
 - **Reread every sentence as the tester.** If someone who has never seen the code couldn't
   understand it, or wouldn't know how to check it, rewrite it.
+- **Use numbered lists at every level, never bullets,** so any item can be referenced. Sub-items are
+  a nested numbered list that starts at 1.
 
 ### Scope
 
@@ -91,16 +94,34 @@ ticket after one read. Leave out implementation details and acceptance criteria.
 - **Acceptance criteria (AC) go in the Acceptance Criteria field, never in the description.** Two
   custom fields share that name (`customfield_10062` and `customfield_10112`), and each project
   uses one. Use whichever appears in the project's create or edit metadata. The value is ADF.
-- **AC are conditions of satisfaction:** a numbered list of plain statements, each saying one thing
-  that must be true for the ticket to be accepted. Each criterion:
-  - describes a result the tester can see or measure, in one or two sentences.
-  - includes the situation the result depends on, such as the environment, the kind of record,
-    or what the user did.
-  - says where to see the result when it isn't on screen, such as a value the current view hides
-    or a background job's run history.
-  - has a clear pass or fail. Replace vague words such as "correctly," "properly," "handles," or
-    "fast" with what actually happens.
-- **Write only the criteria that define done,** not every edge case.
+- **AC are conditions of satisfaction:** a numbered list of short, plain statements, each saying one
+  thing that must be true for the ticket to be accepted, with a clear pass or fail.
+- **Write only the criteria that define done:** the capability the description asks for, and any
+  existing behavior the change could break. Leave out other edge cases.
+
+Each criterion:
+
+1. **States the result in the main clause.**
+2. **Is one or two sentences.** Use the second to say where to check the result when it isn't on
+   screen. Check where the ticket's change shows up first, such as the page it changes, a job's run
+   history, or the data it writes, not something downstream that reads it.
+3. **Includes only conditions that change the result.** Leave out context every criterion shares,
+   such as the test environment, and what the tester already knows, such as how to sign in. Don't
+   restate the result or add examples of it.
+4. **Writes conditions as what the tester does,** such as "cancel the upload partway," not as a
+   state, such as "when the upload is incomplete."
+5. **Calls things by a short name,** such as "an archived project," not a definition, such as "a
+   project whose status was set to Archived."
+6. **Replaces vague words** such as "correctly," "properly," "handles," or "fast" with what
+   actually happens.
+
+When criteria share a situation or a result, write the shared part once as a lead-in and the rest as
+its sub-items.
+
+Reread each criterion before showing it. If a sentence names something the tester doesn't use, has a
+condition the tester wouldn't know how to produce, stacks conditions before the result, or defines a
+term inline, rewrite it in the tester's words, split it, move the shared part into a lead-in, or cut
+it.
 
 Before:
 
@@ -116,8 +137,32 @@ After:
 The rewrite names what the tester does instead of the tool Orbit calls, drops a detail the tester
 never sees, and says how to check a result that the Lite view hides.
 
+Before:
+
+> In DEV, when a signed-in user opens a project's Settings page, changes the due date to a date
+> earlier than today, and clicks Save, the page shows an error message saying that the due date
+> can't be in the past, and the due date that was saved before stays the same.
+
+After:
+
+> Saving a due date before today shows "Due date can't be in the past." The project keeps its
+> previous due date.
+
+The rewrite drops the environment every criterion shares and the steps the tester already knows. It
+quotes the message instead of describing it and puts each result in its own short sentence.
+
+A lead-in with sub-items:
+
+> 1. The form shows "Enter a valid email" when the email:
+>    1. is left blank.
+>    2. has no @.
+>    3. contains a space.
+
 The field holds an ADF `orderedList` with one `listItem` per criterion, in plain text:
 `{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"<criterion>"}]}]}`
+
+A criterion with sub-items adds an `orderedList` after its paragraph:
+`{"type":"listItem","content":[{"type":"paragraph","content":[{"type":"text","text":"<lead-in>"}]},{"type":"orderedList","content":[<listItem>, ...]}]}`
 
 ## QA testing
 
@@ -130,8 +175,9 @@ QA Check
 2. PASS|FAIL: ...
 ```
 
-- Item N checks AC N, with the same count and order. Test each AC as written. The reason states
-  what was observed, in the AC's words. Mark FAIL when the observation differs from the AC.
+- Item N checks AC N, and its sub-items check AC N's sub-items, with the same count and order. Test
+  each AC as written. The reason states what was observed, in the AC's words. Mark FAIL when the
+  observation differs from the AC.
 - **Evidence is what makes the result credible.** The reason is a claim. Evidence lets a reader
   check that claim without trusting the person who wrote it. Good evidence:
   - shows the input and the output: the exact action taken (command, request, URL, clicks, data)
