@@ -30,7 +30,6 @@
           packages =
             with pkgs;
             [
-              devenv
               eza
               jq
               nerd-fonts.jetbrains-mono
