@@ -142,11 +142,11 @@
     "milliman-timesheet-cli": {
       "flake": false,
       "locked": {
-        "lastModified": 1796135174,
-        "narHash": "sha256-pBm0ZcBvZKqTiXXt5s6K0/khblPvEsrik7fKRm8edLU=",
+        "lastModified": 1796834511,
+        "narHash": "sha256-mCyRszVVPLKTFnl5iwQfltn8QHWt6JebJj5Xamt5Bgw=",
         "ref": "refs/heads/main",
-        "rev": "8bd8196dfca715559353db52e70ea853f48b1cc3",
-        "revCount": 43,
+        "rev": "36b009b939346c9c559c195c26367e231f39de27",
+        "revCount": 50,
         "type": "git",
         "url": "ssh://git@github.com/Milliman-CMHH/milliman-timesheet-cli.git"
       },
