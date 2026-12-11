@@ -30,6 +30,7 @@
                 commit = "";
                 pr = "";
               };
+              autoCompactWindow = 1000000;
               autoMemoryEnabled = false;
               disableBundledSkills = true;
               disableClaudeAiConnectors = true;
